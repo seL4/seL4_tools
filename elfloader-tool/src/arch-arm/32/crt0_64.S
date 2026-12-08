@@ -33,7 +33,10 @@ BEGIN_FUNC(_start)
     mov     x9, #0x33ff
     msr     cptr_el2, x9
     msr     hstr_el2, xzr
-    msr     mdcr_el2, xzr
+
+    mrs     x9, mdcr_el2
+    and     x9, x9, #0x1f    /* keep HPMN */
+    msr     mdcr_el2, x9
 
     /* Set a zero VMID */
     msr     vttbr_el2, xzr
